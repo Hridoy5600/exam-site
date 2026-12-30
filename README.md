@@ -16,7 +16,15 @@ calendar view, a personal starred list, clash warnings and `.ics` export.
 `privacy.html` · `404.html` · `robots.txt` · `sitemap.xml` · `_headers` (security + cache headers, Cloudflare/Netlify format) ·
 `tools/set_domain.py` fills in your real URL.
 
-## Update a date
+## Admin panel
+`/admin` (password login) edits dates without touching code. Data is stored in Cloudflare KV (`EXAMS_KV`) and served by
+`functions/api/[[route]].js` at `/api/exams`; if KV is empty the site falls back to `data/exams.json`.
+Setup (Pages project → Settings): bind a KV namespace named `EXAMS_KV`; add secret `ADMIN_PASSWORD`; redeploy.
+Change the password by editing the secret and redeploying (this also logs everyone out). Sessions last 12 hours.
+The previous saved version is kept once in KV key `data_prev` (restore it from the KV dashboard if needed).
+Once the admin has saved, edits to `data/exams.json` no longer show on the site (KV wins); delete the `data` key in KV to go back to the file.
+
+## Update a date (file method)
 Edit `data/exams.json` (`start`/`end` as `YYYY-MM-DD`; `end` is optional for one-day exams) and redeploy
 (or push to GitHub if auto-deploy is on). Also bump `updated`.
 
