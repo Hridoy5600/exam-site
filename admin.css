@@ -1,0 +1,27 @@
+.admin { padding-block: var(--s-5) var(--s-8); display: grid; gap: var(--s-4); }
+.a-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+.a-head h1 { font-size: var(--t-xl); }
+.a-actions { display: flex; gap: var(--s-4); align-items: center; }
+.admin h2 { font-size: var(--t-lg); display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-4); }
+.admin h2 small { font: 400 var(--t-sm) var(--f-body); color: var(--c-muted); }
+.login { max-width: 380px; margin: var(--s-7) auto; }
+.login label { font-weight: 600; }
+.err { color: var(--c-danger); min-height: 1.5em; font-size: var(--t-sm); }
+.notice { background: var(--c-warn-soft); color: var(--c-warn); padding: var(--s-3) var(--s-4); border-radius: var(--r-md); font-weight: 600; }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--c-bg); padding-block: var(--s-3); display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; border-bottom: 1px solid var(--c-line); }
+.bar .field { flex: 1 1 160px; }
+.status { font-size: var(--t-sm); color: var(--c-muted); }
+.status.ok { color: var(--c-ok); } .status.bad { color: var(--c-danger); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn-danger { background: transparent; color: var(--c-danger); border-color: var(--c-danger); }
+.btn-danger:hover { background: var(--c-danger); color: #fff; }
+.rows { display: grid; gap: var(--s-2); }
+.row { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); padding: var(--s-3); display: grid; gap: var(--s-2); grid-template-columns: 1fr 1fr; align-items: end; }
+.row.changed { border-left: 5px solid var(--c-star); }
+.row.bad { outline: 2px solid var(--c-danger); }
+.row label { display: grid; gap: 2px; font-size: var(--t-xs); color: var(--c-muted); min-width: 0; }
+.row .field { width: 100%; }
+.row .wide { grid-column: 1 / -1; }
+.row .del { justify-self: end; }
+@media (min-width: 720px) { .row { grid-template-columns: 2fr 1.4fr 1fr 1fr auto; } .row .wide { grid-column: auto; } .row.u { grid-template-columns: 2fr 1.4fr 1.4fr auto; } }
+.hint { color: var(--c-muted); font-size: var(--t-sm); }

@@ -34,7 +34,9 @@ function toast(msg) {
 async function load() {
   $("view").innerHTML = '<div class="list">' + '<div class="skel"></div>'.repeat(6) + "</div>";
   try {
-    const res = await fetch("data/exams.json", { cache: "no-cache" });
+    // Live data from the admin-managed API; falls back to the static file if the API is unavailable.
+    let res = await fetch("/api/exams").catch(() => null);
+    if (!res || !res.ok) res = await fetch("data/exams.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     state.meta = data;

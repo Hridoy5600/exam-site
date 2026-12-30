@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অ্যাডমিন | ভর্তি পরীক্ষার সময়সূচি</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<main class="container admin">
+  <header class="a-head">
+    <h1>অ্যাডমিন প্যানেল</h1>
+    <div class="a-actions"><a href="./">সাইট দেখুন</a><button class="btn btn-sm" id="logout" hidden>লগআউট</button></div>
+  </header>
+
+  <section id="login" hidden>
+    <form class="card login" id="login-form">
+      <h2>লগইন</h2>
+      <label for="pw">পাসওয়ার্ড</label>
+      <input class="field" id="pw" type="password" autocomplete="current-password" required>
+      <p class="err" id="login-err" role="alert"></p>
+      <button class="btn" type="submit">প্রবেশ করুন</button>
+    </form>
+  </section>
+
+  <section id="panel" hidden>
+    <p class="notice" id="kv-warn" hidden>সংরক্ষণ চালু নেই: Cloudflare-এ KV সংযুক্ত করা হয়নি। দেখতে পারবেন, কিন্তু সেভ হবে না।</p>
+    <div class="bar">
+      <input class="field" id="a-q" type="search" placeholder="খুঁজুন" aria-label="খুঁজুন">
+      <button class="btn btn-sm" id="add">+ নতুন পরীক্ষা</button>
+      <button class="btn btn-sm" id="save" disabled>সেভ করুন</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <h2>তারিখ-নির্ধারিত পরীক্ষা <small id="count"></small></h2>
+    <div id="rows" class="rows"></div>
+    <h2>তারিখ অনির্ধারিত <button class="btn btn-sm" id="add-u">+ যোগ করুন</button></h2>
+    <div id="urows" class="rows"></div>
+    <p class="hint">সেভ করলে সাইটে প্রায় এক মিনিটের মধ্যে নতুন তারিখ দেখা যাবে। আগের সংস্করণ একবারের জন্য ব্যাকআপ থাকে।</p>
+  </section>
+</main>
+<datalist id="unis"></datalist>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
